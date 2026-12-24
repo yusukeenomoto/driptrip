@@ -1,0 +1,12 @@
+{
+  "name": "driptrip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {"p5": "1.11.13"},
+  "devDependencies": {"wrangler": "4.177.0"}
+}
