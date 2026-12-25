@@ -3,10 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.js",
-    "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "build": "npm run assets && cf build",
+    "dev": "npm run assets && cf dev",
+    "deploy": "npm run assets && cf deploy",
+    "assets": "node build.js"
   },
-  "dependencies": {"p5": "1.11.13"},
-  "devDependencies": {"wrangler": "4.177.0"}
+  "dependencies": {
+    "p5": "1.11.13"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "wrangler": "4.177.0"
+  }
 }

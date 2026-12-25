@@ -15,6 +15,11 @@
 
 ## 開発とデプロイ
 
-Node.js と npm を使用します。初回は npm ci、その後 npm run dev で Wrangler を起動します。src の変更後は npm run build で dist を更新してください。p5.js とライセンスも dist にコピーされます。
+Node.js 22.19.0 以上と npm を使用します。初回は `npm ci` でプロジェクト用の Cloudflare CLI（cf）を含む依存関係をインストールします。
 
-Cloudflare にログインした状態で npm run deploy を実行すると、ビルド後に Workers Static Assets へ公開します。対象の Worker と独自ドメインは wrangler.jsonc に設定しています。
+- `npm run dev` で静的ファイルを用意して `cf dev` を起動します。src の編集後は別のターミナルで `npm run assets` を実行して dist を更新します。
+- `npm run build` は src と p5.js、ライセンスを dist にコピーし、`cf build` で公開用ファイルを .cloudflare/output に生成します。
+- `npm run deploy -- --dry-run` で公開せずにビルドとデプロイ設定を確認できます。
+- `npx cf auth login` でログインし、`npm run deploy` で静的ファイルを更新して `cf deploy` を実行します。公開先は Workers Static Assets です。
+
+Worker 名と独自ドメインは cloudflare.config.ts に設定しています。cf が内部で使用する Wrangler の設定は wrangler.config.ts にあり、静的ファイルの参照先を dist に指定しています。
