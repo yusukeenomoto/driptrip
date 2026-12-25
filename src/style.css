@@ -7,10 +7,10 @@ header,footer {position:fixed;left:var(--pad);right:var(--pad);display:flex;just
 header {top:max(var(--pad),env(safe-area-inset-top))}
 footer {bottom:max(var(--pad),env(safe-area-inset-bottom));align-items:flex-end}
 h1,h2,p {margin:0}
-h1,nav,header div {display:flex;align-items:center;gap:10px}
-h1 {font-size:29px;letter-spacing:-1.8px}
+nav,header div {display:flex;align-items:center;gap:10px}
+h1 img {display:block;width:clamp(112px,20vw,149px);height:auto}
+.dark h1 img {filter:invert(1) contrast(1.5)}
 svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
-h1 svg {width:35px;height:35px;stroke-width:1.5}
 button {pointer-events:auto;display:grid;place-items:center;color:inherit;background:transparent;cursor:pointer;border:1px solid color-mix(in srgb,currentColor 24%,transparent);width:44px;height:44px;border-radius:50%}
 button[hidden] {display:none}
 nav button {width:54px;height:54px}
@@ -23,6 +23,7 @@ p {opacity:.75}
 body.clean :is(header,footer) {display:none}
 @media(max-aspect-ratio: 6/5) {
   header,footer {mix-blend-mode:difference;color:#fff}
+  h1 img {filter:invert(1) contrast(1.5)}
   nav button {width:42px;height:42px}
   nav {gap:6px}
   section {max-width:calc(100% - 96px)}
